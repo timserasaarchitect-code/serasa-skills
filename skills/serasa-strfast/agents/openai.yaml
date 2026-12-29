@@ -1,4 +1,4 @@
 interface:
-  display_name: "Serasa StrFast"
-  short_description: "Skematik struktur dari desain SketchUp atau denah"
-  default_prompt: "Gunakan $serasa-strfast untuk membuat skematik struktur dan mengecek koordinasinya terhadap desain proyek ini."
+  display_name: "Serasa StrFast 2.0"
+  short_description: "Koordinasi kolom dan balok SketchUp dengan Serasa OS"
+  default_prompt: "Gunakan $serasa-strfast untuk menempatkan kolom dan balok mengikuti arsitektur, memeriksa benturan dan melaporkan hasil koordinasi Serasa OS."

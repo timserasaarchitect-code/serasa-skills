@@ -1,4 +1,6 @@
-# Batch geometri SketchUp
+# Batch geometri SketchUp v1
+
+Untuk portal kolom dan balok baru, mulai dari [penempatan v2](placement.md). Format v1 tetap untuk geometri umum. V1 tidak menjalankan pemeriksaan penghalang dan tidak menulis atribut Serasa OS otomatis.
 
 Gunakan adapter opsional setelah mengukur model dan menyusun koordinat. Adapter membuat grup solid dari manifest JSON. Gunakan tool pemodelan SketchUp yang tersedia atau gunakan daftar yang sama untuk pemodelan manual pada lingkungan yang tidak memiliki Ruby. Ukur dan identifikasi konflik terhadap arsitektur di luar adapter.
 

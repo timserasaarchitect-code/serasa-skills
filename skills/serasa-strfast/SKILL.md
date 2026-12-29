@@ -1,17 +1,27 @@
 ---
 name: serasa-strfast
-description: Buat atau revisi skematik struktur dari desain arsitektur SketchUp, SKP, atau denah dan potongan. Gunakan untuk koordinasi as, kolom, balok, bukaan, kantilever, rangka atap, perimeter dan pagar, serta penelusuran kuantitas skematik ke RAB. Mendukung model aktif, salinan SKP, dan tabel koordinasi jika akses model terbatas.
+description: Buat atau revisi struktur skematik dari SketchUp, SKP, denah dan potongan. Tempatkan kolom dan balok presisi terhadap inti dinding, bukaan dan tinggi bebas, cegah bentrok, lalu cek hasil Serasa OS. Gunakan untuk koordinasi as, kolom, balok, bukaan, kantilever, rangka atap, perimeter dan pagar, serta penelusuran kuantitas skematik ke RAB. Mendukung model aktif, salinan SKP, dan tabel koordinasi jika akses model terbatas.
+metadata:
+  version: "2.0.0"
 ---
 
-# Serasa StrFast
+# Serasa StrFast 2.0
 
 Hasil utama adalah skematik struktur yang mengikuti ruang, selubung, dan elevasi desain. Gunakan satu grup induk `STRUKTUR SKEMATIK` dengan subgrup per lantai atau sistem. Buat daftar elemen dan catatan konflik secukupnya agar revisi dan pemeriksaan dapat dilanjutkan tanpa mengulang pengukuran.
 
 ## Pilih akses dan lingkup
 
-- **Model bisa dibaca dan diedit** — Konfirmasi file, area, satuan, konteks edit, dan perubahan pengguna yang masih terbuka. Gunakan integrasi SketchUp, Ruby API, atau antarmuka aplikasi yang tersedia. Jika pengguna meminta model aktif, kerjakan di sana setelah membuat salinan pemulihan yang mencakup perubahan aktif. Untuk pekerjaan lain, edit salinan kecuali pengguna mengizinkan penyimpanan ke file asal.
-- **Model hanya bisa dibaca** — Ukur dari sumber yang bisa diakses. Buat tabel as, level, elemen, konflik, dan bagian siap dimodelkan. Untuk input yang terukur, siapkan daftar geometri sesuai [format batch SketchUp](references/sketchup-batch.md) bila berguna bagi pengguna.
+- **Model bisa dibaca dan diedit** — Untuk pekerjaan live ikuti alur SketchUp MCP setempat. Verifikasi koneksi, model aktif, path, satuan, konteks edit dan perubahan belum tersimpan. Inspeksi saja tidak mengizinkan edit. Lindungi file sumber dan keadaan aktif. Kerjakan revisi pada salinan kerja terpisah yang telah diverifikasi, termasuk perubahan aktif. Pastikan konfigurasi sync menunjuk ke proyek kerja yang benar.
+- **Model hanya bisa dibaca** — Ukur dari sumber yang bisa diakses. Buat tabel as, level, elemen, konflik, dan bagian siap dimodelkan. Untuk input yang terukur, siapkan daftar geometri sesuai [format batch SketchUp](references/sketchup-batch.md) untuk elemen umum, atau manifest v2 untuk portal terukur.
 - **Hanya ada gambar, denah, atau potongan** — Gunakan dimensi dan level yang tertulis. Pisahkan fakta terukur, asumsi skematik, dan informasi yang masih dibutuhkan. Jika skala belum diketahui atau gambar perspektif saja, pakai penanda relatif yang bisa ditelusuri dan kosongkan dimensi yang tak dapat diukur. Kerjakan bagian yang bisa ditetapkan sambil meminta hanya keputusan yang mengubah hasil secara material.
+
+## Gerbang penempatan kolom dan balok
+
+Untuk portal baru, gunakan [penempatan v2 dan pemeriksaan Serasa OS](references/placement.md) sebelum menulis. Pakai alur ini juga untuk usulan revisi, tetapi kunci bagian eksisting, as pondasi, bagian yang sudah dicor dan batas yang tidak boleh berubah. Pertahankan bukaan, fungsi ruang dan penampang. Hindari menipiskan struktur atau menggeser arsitektur agar hasil terlihat lolos.
+
+1. Ambil profil inti bersih setelah alokasi finishing di **kedua sisi**. Buat zona terlarang untuk lubang, kusen dan sapuan daun, kaca, void, ruang kepala tangga, plafon, parkir, jalur utilitas dan struktur yang dipertahankan. Periksa denah pada beberapa elevasi. Di Serasa OS, cocokkan revisi dan pakai data hasil sync, termasuk objek tersembunyi.
+2. Prioritaskan as menerus dan titik tumpu yang sah. Urutkan dari kolom paling terikat, rangkai antarlantai dengan `below`, lalu hubungkan balok lewat ID tumpuan. Tentukan rentang geser dan elevasi yang memang tersedia dari data proyek. Periksa seluruh muka, ujung, level bawah balok dan jarak bebas. Jika hasil bergeser, periksa lagi eksentrisitas terhadap pondasi, bentang, tumpuan, sambungan dan dampak ke lantai terkait.
+3. Tinjau pergeseran dan daftar penghalang yang benar-benar diuji. Saat gagal, periksa ulang sumber, coba alternatif grid atau tumpuan yang diizinkan, lalu hitung ulang. Laporkan ID, lokasi dan pilihan yang masih buntu. Simpan bukti koordinasi dan cek ulang setelah sinkronisasi. Jika input belum cukup atau bentuk di luar cakupan, pakai [pemeriksaan manual](references/coordination.md), catat yang belum teruji dan hindari mengesahkan zona itu.
 
 ## Empat langkah kerja
 
@@ -28,4 +38,4 @@ Hasil utama adalah skematik struktur yang mengikuti ruang, selubung, dan elevasi
 
 ## Cara menghemat waktu
 
-Kumpulkan pengukuran relevan dalam satu inspeksi yang terfokus. Kirim ringkasan elevasi, batas zona, dan daftar anomali ke model AI, dengan geometri rinci tetap di file kerja. Buat daftar perubahan sebelum menulis, gunakan satu batch untuk tiap lingkup logis, dan jalankan ulang pemeriksaan hanya di zona terdampak. Jika tersedia, pakai [adapter batch Ruby](references/sketchup-batch.md) untuk validasi daftar dan pembuatan solid di SketchUp. Alur inti, daftar elemen, dan pemeriksaan dapat digunakan melalui model AI lain atau secara manual tanpa adapter.
+Kumpulkan pengukuran relevan dalam satu inspeksi yang terfokus. Kirim ringkasan elevasi, batas zona, dan daftar anomali ke model AI, dengan geometri rinci tetap di file kerja. Buat daftar perubahan sebelum menulis, gunakan satu batch untuk tiap lingkup logis, dan jalankan ulang pemeriksaan hanya di zona terdampak. Untuk atap, pagar, kantilever, prisma khusus dan manifest lama, pertahankan [adapter batch v1](references/sketchup-batch.md). Gunakan validasi v2 untuk portal yang didukung. Alur inti, daftar elemen, dan pemeriksaan dapat digunakan melalui model AI lain atau secara manual tanpa adapter.
